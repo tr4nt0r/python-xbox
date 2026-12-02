@@ -84,7 +84,7 @@ packages = ["src/pythonxbox"]
 python = "3.13"
 dependencies = [
     "platformdirs==4.13.5",
-    "cryptography==50.0.2",
+    "cryptography==51.0.0",
     "httpx==0.29.0",
     "ms_cv==0.1.1",
     "pydantic==2.14.4",
