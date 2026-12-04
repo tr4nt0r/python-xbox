@@ -83,7 +83,7 @@ packages = ["src/pythonxbox"]
 [tool.hatch.envs.default]
 python = "3.13"
 dependencies = [
-    "platformdirs==4.13.5",
+    "platformdirs==4.14.9",
     "cryptography==51.0.1",
     "httpx==0.29.0",
     "ms_cv==0.1.1",
