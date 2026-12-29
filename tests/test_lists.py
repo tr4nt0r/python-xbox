@@ -1,14 +1,14 @@
-from httpx import Response
+from httpx2 import Response
 import pytest
-from respx import MockRouter
+from respx2 import MockRouter
 
 from pythonxbox.api.client import XboxLiveClient
 from tests.common import get_response_json
 
 
 @pytest.mark.asyncio
-async def test_get_list(respx_mock: MockRouter, xbl_client: XboxLiveClient) -> None:
-    route = respx_mock.get("https://eplists.xboxlive.com").mock(
+async def test_get_list(respx2_mock: MockRouter, xbl_client: XboxLiveClient) -> None:
+    route = respx2_mock.get("https://eplists.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("lists_get_items"))
     )
     ret = await xbl_client.lists.get_items(xbl_client.xuid)
@@ -18,8 +18,8 @@ async def test_get_list(respx_mock: MockRouter, xbl_client: XboxLiveClient) -> N
 
 
 @pytest.mark.asyncio
-async def test_list_add(respx_mock: MockRouter, xbl_client: XboxLiveClient) -> None:
-    route = respx_mock.post("https://eplists.xboxlive.com").mock(
+async def test_list_add(respx2_mock: MockRouter, xbl_client: XboxLiveClient) -> None:
+    route = respx2_mock.post("https://eplists.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("list_add_item"))
     )
     post_body = {
@@ -41,8 +41,8 @@ async def test_list_add(respx_mock: MockRouter, xbl_client: XboxLiveClient) -> N
 
 
 @pytest.mark.asyncio
-async def test_list_delete(respx_mock: MockRouter, xbl_client: XboxLiveClient) -> None:
-    route = respx_mock.delete("https://eplists.xboxlive.com").mock(
+async def test_list_delete(respx2_mock: MockRouter, xbl_client: XboxLiveClient) -> None:
+    route = respx2_mock.delete("https://eplists.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("list_delete_item"))
     )
     post_body = {

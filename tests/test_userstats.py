@@ -1,6 +1,6 @@
-from httpx import Response
+from httpx2 import Response
 import pytest
-from respx import MockRouter
+from respx2 import MockRouter
 
 from pythonxbox.api.client import XboxLiveClient
 from tests.common import get_response_json
@@ -8,9 +8,9 @@ from tests.common import get_response_json
 
 @pytest.mark.asyncio
 async def test_userstats_by_scid(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://userstats.xboxlive.com").mock(
+    route = respx2_mock.get("https://userstats.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("userstats_by_scid"))
     )
     ret = await xbl_client.userstats.get_stats(
@@ -24,9 +24,9 @@ async def test_userstats_by_scid(
 
 @pytest.mark.asyncio
 async def test_userstats_by_scid_with_metadata(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://userstats.xboxlive.com").mock(
+    route = respx2_mock.get("https://userstats.xboxlive.com").mock(
         return_value=Response(
             200, json=get_response_json("userstats_by_scid_with_metadata")
         )
@@ -42,9 +42,9 @@ async def test_userstats_by_scid_with_metadata(
 
 @pytest.mark.asyncio
 async def test_userstats_batch(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.post("https://userstats.xboxlive.com").mock(
+    route = respx2_mock.post("https://userstats.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("userstats_batch"))
     )
     ret = await xbl_client.userstats.get_stats_batch(["2584878536129841"], "1717113201")
@@ -58,9 +58,9 @@ async def test_userstats_batch(
 
 @pytest.mark.asyncio
 async def test_userstats_batch_by_scid(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.post("https://userstats.xboxlive.com").mock(
+    route = respx2_mock.post("https://userstats.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("userstats_batch_by_scid"))
     )
     ret = await xbl_client.userstats.get_stats_batch_by_scid(

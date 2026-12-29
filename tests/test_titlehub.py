@@ -1,6 +1,6 @@
-from httpx import Response
+from httpx2 import Response
 import pytest
-from respx import MockRouter
+from respx2 import MockRouter
 
 from pythonxbox.api.client import XboxLiveClient
 from tests.common import get_response_json
@@ -8,9 +8,9 @@ from tests.common import get_response_json
 
 @pytest.mark.asyncio
 async def test_titlehub_titlehistory(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://titlehub.xboxlive.com").mock(
+    route = respx2_mock.get("https://titlehub.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("titlehub_titlehistory"))
     )
     ret = await xbl_client.titlehub.get_title_history(987654321)
@@ -22,9 +22,9 @@ async def test_titlehub_titlehistory(
 
 @pytest.mark.asyncio
 async def test_titlehub_titleinfo(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://titlehub.xboxlive.com").mock(
+    route = respx2_mock.get("https://titlehub.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("titlehub_titleinfo"))
     )
     ret = await xbl_client.titlehub.get_title_info(1717113201)
@@ -37,24 +37,24 @@ async def test_titlehub_titleinfo(
 
 @pytest.mark.asyncio
 async def test_titlehub_titleinfo_by_xuid(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://titlehub.xboxlive.com").mock(
+    route = respx2_mock.get("https://titlehub.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("titlehub_titleinfo"))
     )
     ret = await xbl_client.titlehub.get_title_info_by_xuid(987654321, 1717113201)
 
     assert len(ret.titles) == 1
-    assert "xuid(987654321)" in str(respx_mock.calls[0].request.url)
+    assert "xuid(987654321)" in str(respx2_mock.calls[0].request.url)
 
     assert route.called
 
 
 @pytest.mark.asyncio
 async def test_titlehub_titleinfo_by_pfn(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://titlehub.xboxlive.com").mock(
+    route = respx2_mock.get("https://titlehub.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("titlehub_titleinfo"))
     )
     ret = await xbl_client.titlehub.get_title_info_by_pfn(
@@ -63,7 +63,7 @@ async def test_titlehub_titleinfo_by_pfn(
 
     assert len(ret.titles) == 1
     assert "pfn(Microsoft.SeaofThieves_8wekyb3d8bbwe)" in str(
-        respx_mock.calls[0].request.url
+        respx2_mock.calls[0].request.url
     )
 
     assert route.called
@@ -71,9 +71,9 @@ async def test_titlehub_titleinfo_by_pfn(
 
 @pytest.mark.asyncio
 async def test_titlehub_batch(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.post("https://titlehub.xboxlive.com").mock(
+    route = respx2_mock.post("https://titlehub.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("titlehub_batch"))
     )
     ret = await xbl_client.titlehub.get_titles_batch(

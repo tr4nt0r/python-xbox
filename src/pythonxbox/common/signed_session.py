@@ -1,17 +1,16 @@
 """
 Signed Session
-A wrapper around httpx' AsyncClient which transparently calculates the "Signature" header.
+A wrapper around httpx2' AsyncClient which transparently calculates the "Signature" header.
 """
 
 from ssl import SSLContext
 
-import httpx
-from httpx import Response
+from httpx2 import AsyncClient, Request, Response
 
 from pythonxbox.common.request_signer import RequestSigner
 
 
-class SignedSession(httpx.AsyncClient):
+class SignedSession(AsyncClient):
     def __init__(
         self,
         request_signer: RequestSigner | None = None,
@@ -26,7 +25,7 @@ class SignedSession(httpx.AsyncClient):
         request_signer = RequestSigner.from_pem(pem_string)
         return cls(request_signer)
 
-    def _prepare_signed_request(self, request: httpx.Request) -> httpx.Request:
+    def _prepare_signed_request(self, request: Request) -> Request:
         path_and_query = request.url.raw_path.decode()
         authorization = request.headers.get("Authorization", "")
 
@@ -44,7 +43,7 @@ class SignedSession(httpx.AsyncClient):
         request.headers["Signature"] = signature
         return request
 
-    async def send_request_signed(self, request: httpx.Request) -> httpx.Response:
+    async def send_request_signed(self, request: Request) -> Response:
         """
         Shorthand for prepare signed + send
         """
@@ -55,6 +54,6 @@ class SignedSession(httpx.AsyncClient):
         """
         Shorthand for creating request + prepare signed + send
         """
-        request = httpx.Request(method, url, **kwargs)
+        request = Request(method, url, **kwargs)
         prepared = self._prepare_signed_request(request)
         return await self.send(prepared)

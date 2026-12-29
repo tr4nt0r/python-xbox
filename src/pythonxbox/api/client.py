@@ -8,7 +8,7 @@ and available `Providers`
 import logging
 from typing import Any
 
-from httpx import Response
+from httpx2 import Response
 from ms_cv import CorrelationVector
 
 from pythonxbox.api.language import DefaultXboxLiveLanguages, XboxLiveLanguage

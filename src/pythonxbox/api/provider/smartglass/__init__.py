@@ -5,7 +5,7 @@ SmartGlass - Control Registered Devices
 from typing import TYPE_CHECKING, ClassVar
 from uuid import uuid4
 
-from httpx import Response
+from httpx2 import Response
 
 from pythonxbox.api.provider.baseprovider import BaseProvider
 from pythonxbox.api.provider.smartglass.models import (
@@ -357,7 +357,7 @@ class SmartglassProvider(BaseProvider):
             params: query params
 
         Returns:
-            :class:`httpx.Response`: HTTP Response
+            :class:`httpx2.Response`: HTTP Response
         """
         url = f"{self.SG_URL}/lists/{list_name}"
         resp = await self.client.session.get(

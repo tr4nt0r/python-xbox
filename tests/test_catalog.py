@@ -1,6 +1,6 @@
-from httpx import Response
+from httpx2 import Response
 import pytest
-from respx import MockRouter
+from respx2 import MockRouter
 
 from pythonxbox.api.client import XboxLiveClient
 from pythonxbox.api.provider.catalog.models import AlternateIdType, FieldsTemplate
@@ -8,8 +8,10 @@ from tests.common import get_response_json
 
 
 @pytest.mark.asyncio
-async def test_get_products(respx_mock: MockRouter, xbl_client: XboxLiveClient) -> None:
-    route = respx_mock.get("https://displaycatalog.mp.microsoft.com").mock(
+async def test_get_products(
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
+) -> None:
+    route = respx2_mock.get("https://displaycatalog.mp.microsoft.com").mock(
         return_value=Response(200, json=get_response_json("catalog_browse"))
     )
     ret = await xbl_client.catalog.get_products(["C5DTJ99626K3", "BT5P2X999VH2"])
@@ -20,9 +22,9 @@ async def test_get_products(respx_mock: MockRouter, xbl_client: XboxLiveClient) 
 
 @pytest.mark.asyncio
 async def test_get_products_detail(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://displaycatalog.mp.microsoft.com").mock(
+    route = respx2_mock.get("https://displaycatalog.mp.microsoft.com").mock(
         return_value=Response(200, json=get_response_json("catalog_browse_details"))
     )
 
@@ -36,9 +38,9 @@ async def test_get_products_detail(
 
 @pytest.mark.asyncio
 async def test_get_product_from_alternate_id(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://displaycatalog.mp.microsoft.com").mock(
+    route = respx2_mock.get("https://displaycatalog.mp.microsoft.com").mock(
         return_value=Response(200, json=get_response_json("catalog_product_lookup"))
     )
     ret = await xbl_client.catalog.get_product_from_alternate_id(
@@ -51,9 +53,9 @@ async def test_get_product_from_alternate_id(
 
 @pytest.mark.asyncio
 async def test_get_product_from_alternate_id_legacy(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://displaycatalog.mp.microsoft.com").mock(
+    route = respx2_mock.get("https://displaycatalog.mp.microsoft.com").mock(
         return_value=Response(
             200, json=get_response_json("catalog_product_lookup_legacy")
         )
@@ -68,9 +70,9 @@ async def test_get_product_from_alternate_id_legacy(
 
 @pytest.mark.asyncio
 async def test_product_search(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://displaycatalog.mp.microsoft.com").mock(
+    route = respx2_mock.get("https://displaycatalog.mp.microsoft.com").mock(
         return_value=Response(200, json=get_response_json("catalog_search"))
     )
     ret = await xbl_client.catalog.product_search("dest")

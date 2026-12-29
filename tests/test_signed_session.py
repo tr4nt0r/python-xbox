@@ -1,6 +1,6 @@
-from httpx import Request, Response
+from httpx2 import Request, Response
 import pytest
-from respx import MockRouter
+from respx2 import MockRouter
 
 from pythonxbox.common.request_signer import RequestSigner
 from pythonxbox.common.signed_session import SignedSession
@@ -9,9 +9,9 @@ from tests.common import get_response_json
 
 @pytest.mark.asyncio
 async def test_sending_signed_request(
-    synthetic_request_signer: RequestSigner, respx_mock: MockRouter
+    synthetic_request_signer: RequestSigner, respx2_mock: MockRouter
 ) -> None:
-    route = respx_mock.post("https://xsts.auth.xboxlive.com").mock(
+    route = respx2_mock.post("https://xsts.auth.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("auth_xsts_token"))
     )
 
@@ -40,9 +40,9 @@ async def test_sending_signed_request(
 
 @pytest.mark.asyncio
 async def test_sending_signed(
-    synthetic_request_signer: RequestSigner, respx_mock: MockRouter
+    synthetic_request_signer: RequestSigner, respx2_mock: MockRouter
 ) -> None:
-    route = respx_mock.post("https://xsts.auth.xboxlive.com").mock(
+    route = respx2_mock.post("https://xsts.auth.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("auth_xsts_token"))
     )
 
