@@ -78,9 +78,12 @@ autolabeler:
   - label: ':construction_worker_woman: ci'
     files:
       - '.github/*'
+  - label: ':arrow_up: bump'
+    title:
+      - '/^Bump version/i'
   - label: ':recycle: dependencies'
     title:
-      - '/bump/i'
+      - '/^(?!Bump version).*bump/i'
   - label: ':file_cabinet: deprecation'
     title:
       - '/Deprecate/i'
