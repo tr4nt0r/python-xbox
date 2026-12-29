@@ -1,6 +1,6 @@
-from httpx import Response
+from httpx2 import Response
 import pytest
-from respx import MockRouter
+from respx2 import MockRouter
 
 from pythonxbox.api.client import XboxLiveClient
 from tests.common import get_response_json
@@ -8,9 +8,9 @@ from tests.common import get_response_json
 
 @pytest.mark.asyncio
 async def test_media_screenshots_own(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.post("https://mediahub.xboxlive.com/screenshots/search").mock(
+    route = respx2_mock.post("https://mediahub.xboxlive.com/screenshots/search").mock(
         return_value=Response(200, json=get_response_json("mediahub_screenshots_own"))
     )
     ret = await xbl_client.mediahub.fetch_own_screenshots()
@@ -21,9 +21,9 @@ async def test_media_screenshots_own(
 
 @pytest.mark.asyncio
 async def test_media_gameclips_own(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.post("https://mediahub.xboxlive.com/gameclips/search").mock(
+    route = respx2_mock.post("https://mediahub.xboxlive.com/gameclips/search").mock(
         return_value=Response(200, json=get_response_json("mediahub_gameclips_own"))
     )
     ret = await xbl_client.mediahub.fetch_own_clips()

@@ -1,6 +1,6 @@
-from httpx import HTTPStatusError, Response
+from httpx2 import HTTPStatusError, Response
 import pytest
-from respx import MockRouter
+from respx2 import MockRouter
 
 from pythonxbox.api.client import XboxLiveClient
 from pythonxbox.api.provider.account.models import (
@@ -11,9 +11,9 @@ from pythonxbox.api.provider.account.models import (
 
 @pytest.mark.asyncio
 async def test_claim_gamertag(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.post("https://user.mgt.xboxlive.com").mock(
+    route = respx2_mock.post("https://user.mgt.xboxlive.com").mock(
         return_value=Response(200)
     )
     ret = await xbl_client.account.claim_gamertag("2669321029139235", "PrettyPony")
@@ -24,9 +24,9 @@ async def test_claim_gamertag(
 
 @pytest.mark.asyncio
 async def test_claim_gamertag_error(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.post("https://user.mgt.xboxlive.com").mock(
+    route = respx2_mock.post("https://user.mgt.xboxlive.com").mock(
         return_value=Response(500)
     )
     with pytest.raises(HTTPStatusError) as err:
@@ -38,9 +38,9 @@ async def test_claim_gamertag_error(
 
 @pytest.mark.asyncio
 async def test_change_gamertag(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.post("https://accounts.xboxlive.com").mock(
+    route = respx2_mock.post("https://accounts.xboxlive.com").mock(
         return_value=Response(200)
     )
     ret = await xbl_client.account.change_gamertag("2669321029139235", "PrettyPony")
@@ -51,9 +51,9 @@ async def test_change_gamertag(
 
 @pytest.mark.asyncio
 async def test_change_gamertag_error(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.post("https://accounts.xboxlive.com").mock(
+    route = respx2_mock.post("https://accounts.xboxlive.com").mock(
         return_value=Response(500)
     )
     with pytest.raises(HTTPStatusError) as err:

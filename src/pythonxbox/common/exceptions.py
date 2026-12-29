@@ -4,7 +4,7 @@ Special Exception subclasses
 
 from typing import Any
 
-from httpx import Response
+from httpx2 import Response
 
 from pythonxbox.common.ratelimits import RateLimit
 

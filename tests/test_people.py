@@ -1,6 +1,6 @@
-from httpx import Response
+from httpx2 import Response
 import pytest
-from respx import MockRouter
+from respx2 import MockRouter
 
 from pythonxbox.api.client import XboxLiveClient
 from tests.common import get_response_json
@@ -8,9 +8,9 @@ from tests.common import get_response_json
 
 @pytest.mark.asyncio
 async def test_people_friends_own(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://peoplehub.xboxlive.com").mock(
+    route = respx2_mock.get("https://peoplehub.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("people_friends_own"))
     )
     ret = await xbl_client.people.get_friends_own()
@@ -21,9 +21,9 @@ async def test_people_friends_own(
 
 @pytest.mark.asyncio
 async def test_people_friends_by_xuid(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://peoplehub.xboxlive.com").mock(
+    route = respx2_mock.get("https://peoplehub.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("people_friends_by_xuid"))
     )
     ret = await xbl_client.people.get_friends_by_xuid("2669321029139235")
@@ -34,9 +34,9 @@ async def test_people_friends_by_xuid(
 
 @pytest.mark.asyncio
 async def test_people_friend_by_xuid(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://peoplehub.xboxlive.com").mock(
+    route = respx2_mock.get("https://peoplehub.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("people_profile_by_xuid"))
     )
     ret = await xbl_client.people.get_friend_by_xuid("2533274812261808")
@@ -49,9 +49,9 @@ async def test_people_friend_by_xuid(
 
 @pytest.mark.asyncio
 async def test_profiles_batch(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.post("https://peoplehub.xboxlive.com").mock(
+    route = respx2_mock.post("https://peoplehub.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("people_batch"))
     )
     ret = await xbl_client.people.get_friends_own_batch(
@@ -65,9 +65,9 @@ async def test_profiles_batch(
 
 @pytest.mark.asyncio
 async def test_people_recommendations(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://peoplehub.xboxlive.com").mock(
+    route = respx2_mock.get("https://peoplehub.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("people_recommendations"))
     )
     ret = await xbl_client.people.get_friend_recommendations()
@@ -78,9 +78,9 @@ async def test_people_recommendations(
 
 @pytest.mark.asyncio
 async def test_people_summary_own(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://social.xboxlive.com").mock(
+    route = respx2_mock.get("https://social.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("people_summary_own"))
     )
     await xbl_client.people.get_friends_summary_own()
@@ -90,9 +90,9 @@ async def test_people_summary_own(
 
 @pytest.mark.asyncio
 async def test_people_summary_by_xuid(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://social.xboxlive.com").mock(
+    route = respx2_mock.get("https://social.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("people_summary_by_xuid"))
     )
     await xbl_client.people.get_friends_summary_by_xuid("2669321029139235")
@@ -102,9 +102,9 @@ async def test_people_summary_by_xuid(
 
 @pytest.mark.asyncio
 async def test_people_summary_by_gamertag(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://social.xboxlive.com").mock(
+    route = respx2_mock.get("https://social.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("people_summary_by_gamertag"))
     )
     await xbl_client.people.get_friends_summary_by_gamertag("e")

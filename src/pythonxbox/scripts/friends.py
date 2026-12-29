@@ -8,7 +8,7 @@ import os
 from pprint import pprint
 import sys
 
-from httpx import HTTPStatusError
+from httpx2 import HTTPStatusError
 
 from pythonxbox.api.client import XboxLiveClient
 from pythonxbox.authentication.manager import AuthenticationManager

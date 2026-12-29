@@ -1,6 +1,6 @@
-from httpx import Response
+from httpx2 import Response
 import pytest
-from respx import MockRouter
+from respx2 import MockRouter
 
 from pythonxbox.api.client import XboxLiveClient
 from pythonxbox.api.provider.smartglass.models import InputKeyType, VolumeDirection
@@ -9,9 +9,9 @@ from tests.common import get_response_json
 
 @pytest.mark.asyncio
 async def test_get_console_list(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://xccs.xboxlive.com/lists/devices").mock(
+    route = respx2_mock.get("https://xccs.xboxlive.com/lists/devices").mock(
         return_value=Response(200, json=get_response_json("smartglass_console_list"))
     )
     ret = await xbl_client.smartglass.get_console_list()
@@ -22,9 +22,9 @@ async def test_get_console_list(
 
 @pytest.mark.asyncio
 async def test_get_installed_apps(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://xccs.xboxlive.com/lists/installedApps").mock(
+    route = respx2_mock.get("https://xccs.xboxlive.com/lists/installedApps").mock(
         return_value=Response(200, json=get_response_json("smartglass_installed_apps"))
     )
     device_id = "ABCDEFG"
@@ -32,14 +32,14 @@ async def test_get_installed_apps(
 
     assert len(ret.result) == 2
     assert route.called
-    assert device_id in str(respx_mock.calls[0].request.url)
+    assert device_id in str(respx2_mock.calls[0].request.url)
 
 
 @pytest.mark.asyncio
 async def test_get_storage_devices(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://xccs.xboxlive.com/lists/storageDevices").mock(
+    route = respx2_mock.get("https://xccs.xboxlive.com/lists/storageDevices").mock(
         return_value=Response(200, json=get_response_json("smartglass_storage_devices"))
     )
     device_id = "ABCDEFG"
@@ -48,14 +48,14 @@ async def test_get_storage_devices(
     assert len(ret.result) == 1
     assert ret.device_id == device_id
     assert route.called
-    assert device_id in str(respx_mock.calls[0].request.url)
+    assert device_id in str(respx2_mock.calls[0].request.url)
 
 
 @pytest.mark.asyncio
 async def test_get_console_status(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://xccs.xboxlive.com/consoles/ABCDEFG").mock(
+    route = respx2_mock.get("https://xccs.xboxlive.com/consoles/ABCDEFG").mock(
         return_value=Response(200, json=get_response_json("smartglass_console_status"))
     )
     ret = await xbl_client.smartglass.get_console_status("ABCDEFG")
@@ -66,9 +66,9 @@ async def test_get_console_status(
 
 @pytest.mark.asyncio
 async def test_get_op_status(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://xccs.xboxlive.com/opStatus").mock(
+    route = respx2_mock.get("https://xccs.xboxlive.com/opStatus").mock(
         return_value=Response(200, json=get_response_json("smartglass_op_status"))
     )
     ret = await xbl_client.smartglass.get_op_status(
@@ -80,7 +80,7 @@ async def test_get_op_status(
 
 
 @pytest.mark.asyncio
-async def test_commands(respx_mock: MockRouter, xbl_client: XboxLiveClient) -> None:
+async def test_commands(respx2_mock: MockRouter, xbl_client: XboxLiveClient) -> None:
     device_args = {"device_id": "ABCDEFG"}
     commands = [
         {"method": "wake_up", "args": {**device_args}},
@@ -104,7 +104,7 @@ async def test_commands(respx_mock: MockRouter, xbl_client: XboxLiveClient) -> N
         },
         {"method": "show_tv_guide", "args": {**device_args}},
     ]
-    route = respx_mock.post("https://xccs.xboxlive.com/commands").mock(
+    route = respx2_mock.post("https://xccs.xboxlive.com/commands").mock(
         return_value=Response(200, json=get_response_json("smartglass_command"))
     )
 

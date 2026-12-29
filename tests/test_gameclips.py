@@ -1,6 +1,6 @@
-from httpx import Response
+from httpx2 import Response
 import pytest
-from respx import MockRouter
+from respx2 import MockRouter
 
 from pythonxbox.api.client import XboxLiveClient
 from tests.common import get_response_json
@@ -8,9 +8,9 @@ from tests.common import get_response_json
 
 @pytest.mark.asyncio
 async def test_gameclips_recent_xuid(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
+    route = respx2_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("gameclips_recent_xuid"))
     )
     ret = await xbl_client.gameclips.get_recent_clips_by_xuid(
@@ -23,9 +23,9 @@ async def test_gameclips_recent_xuid(
 
 @pytest.mark.asyncio
 async def test_gameclips_recent_xuid_titleid_filter(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
+    route = respx2_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
         return_value=Response(
             200, json=get_response_json("gameclips_recent_xuid_titleid")
         )
@@ -40,9 +40,9 @@ async def test_gameclips_recent_xuid_titleid_filter(
 
 @pytest.mark.asyncio
 async def test_gameclips_recent_own(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
+    route = respx2_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("gameclips_recent_own"))
     )
     ret = await xbl_client.gameclips.get_recent_own_clips(skip_items=0, max_items=25)
@@ -53,9 +53,9 @@ async def test_gameclips_recent_own(
 
 @pytest.mark.asyncio
 async def test_gameclips_recent_own_titleid_filter(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
+    route = respx2_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
         return_value=Response(
             200, json=get_response_json("gameclips_recent_own_titleid")
         )
@@ -70,9 +70,9 @@ async def test_gameclips_recent_own_titleid_filter(
 
 @pytest.mark.asyncio
 async def test_gameclips_recent_community(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
+    route = respx2_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("gameclips_recent_community"))
     )
     ret = await xbl_client.gameclips.get_recent_community_clips_by_title_id("219630713")
@@ -83,9 +83,9 @@ async def test_gameclips_recent_community(
 
 @pytest.mark.asyncio
 async def test_gameclips_saved_xuid(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
+    route = respx2_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("gameclips_saved_xuid"))
     )
     ret = await xbl_client.gameclips.get_saved_clips_by_xuid(
@@ -98,9 +98,9 @@ async def test_gameclips_saved_xuid(
 
 @pytest.mark.asyncio
 async def test_gameclips_saved_xuid_titleid_filter(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
+    route = respx2_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
         return_value=Response(
             200, json=get_response_json("gameclips_saved_xuid_titleid")
         )
@@ -115,9 +115,9 @@ async def test_gameclips_saved_xuid_titleid_filter(
 
 @pytest.mark.asyncio
 async def test_gameclips_saved_own(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
+    route = respx2_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("gameclips_saved_own"))
     )
     ret = await xbl_client.gameclips.get_saved_own_clips(skip_items=0, max_items=25)
@@ -128,9 +128,9 @@ async def test_gameclips_saved_own(
 
 @pytest.mark.asyncio
 async def test_gameclips_saved_own_titleid_filter(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
+    route = respx2_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
         return_value=Response(
             200, json=get_response_json("gameclips_saved_own_titleid")
         )
@@ -145,9 +145,9 @@ async def test_gameclips_saved_own_titleid_filter(
 
 @pytest.mark.asyncio
 async def test_gameclips_saved_community(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
-    route = respx_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
+    route = respx2_mock.get("https://gameclipsmetadata.xboxlive.com").mock(
         return_value=Response(200, json=get_response_json("gameclips_saved_community"))
     )
     ret = await xbl_client.gameclips.get_saved_community_clips_by_title_id(219630713)

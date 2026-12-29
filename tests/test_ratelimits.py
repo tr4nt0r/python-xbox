@@ -4,9 +4,9 @@ from typing import ClassVar
 
 from freezegun import freeze_time
 from freezegun.api import FrozenDateTimeFactory
-from httpx import Response
+from httpx2 import Response
 import pytest
-from respx import MockRouter
+from respx2 import MockRouter
 
 from pythonxbox.api.client import XboxLiveClient
 from pythonxbox.api.provider.ratelimitedprovider import RateLimitedProvider
@@ -120,10 +120,10 @@ def test_ratelimitedprovider_rate_limits_incorrect_key_type(
 
 @pytest.mark.asyncio
 async def test_ratelimits_exceeded_burst_only(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
     async def make_request() -> None:
-        route = respx_mock.get("https://social.xboxlive.com").mock(
+        route = respx2_mock.get("https://social.xboxlive.com").mock(
             return_value=Response(200, json=get_response_json("people_summary_own"))
         )
         await xbl_client.people.get_friends_summary_own()
@@ -191,12 +191,12 @@ async def helper_reach_and_wait_for_burst(
 
 @pytest.mark.asyncio
 async def test_ratelimits_exceeded_sustain_only(
-    respx_mock: MockRouter, xbl_client: XboxLiveClient
+    respx2_mock: MockRouter, xbl_client: XboxLiveClient
 ) -> None:
     with freeze_time("2025-10-30T00:00:00-00:00") as frozen_datetime:
 
         async def make_request() -> None:
-            route = respx_mock.get("https://social.xboxlive.com").mock(
+            route = respx2_mock.get("https://social.xboxlive.com").mock(
                 return_value=Response(200, json=get_response_json("people_summary_own"))
             )
             await xbl_client.people.get_friends_summary_own()

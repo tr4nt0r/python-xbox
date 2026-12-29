@@ -12,7 +12,7 @@ import os
 from urllib import parse
 import uuid
 
-import httpx
+from httpx2 import AsyncClient, Response
 from ms_cv import CorrelationVector
 
 from pythonxbox.authentication.models import (
@@ -121,7 +121,7 @@ class XALManager:
         return base64.b64encode(state).decode()
 
     @staticmethod
-    async def get_title_endpoints(session: httpx.AsyncClient) -> TitleEndpointsResponse:
+    async def get_title_endpoints(session: AsyncClient) -> TitleEndpointsResponse:
         url = "https://title.mgt.xboxlive.com/titles/default/endpoints"
         headers = {"x-xbl-contract-version": "1"}
         params = {"type": 1}
@@ -160,7 +160,7 @@ class XALManager:
         resp.raise_for_status()
         return XADResponse.model_validate_json(resp.text)
 
-    async def __oauth20_token_endpoint(self, json_body: dict) -> httpx.Response:
+    async def __oauth20_token_endpoint(self, json_body: dict) -> Response:
         url = "https://login.live.com/oauth20_token.srf"
         headers = {"MS-CV": self.cv.increment()}
 
@@ -182,7 +182,7 @@ class XALManager:
         resp.raise_for_status()
         return OAuth2TokenResponse.model_validate_json(resp.text)
 
-    async def refresh_token(self, refresh_token_jwt: str) -> httpx.Response:
+    async def refresh_token(self, refresh_token_jwt: str) -> Response:
         post_body = {
             "client_id": self.app_params.app_id,
             "refresh_token": refresh_token_jwt,

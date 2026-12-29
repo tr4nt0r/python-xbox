@@ -7,7 +7,7 @@ Authenticate with Windows Live Server and Xbox Live.
 from http import HTTPStatus
 import logging
 
-import httpx
+from httpx2 import URL, AsyncClient
 
 from pythonxbox.authentication.models import (
     OAuth2TokenResponse,
@@ -29,7 +29,7 @@ class AuthenticationManager:
 
     def __init__(
         self,
-        client_session: SignedSession | httpx.AsyncClient,
+        client_session: SignedSession | AsyncClient,
         client_id: str,
         client_secret: str,
         redirect_uri: str,
@@ -55,9 +55,7 @@ class AuthenticationManager:
             query_params["state"] = state
 
         return str(
-            httpx.URL(
-                "https://login.live.com/oauth20_authorize.srf", params=query_params
-            )
+            URL("https://login.live.com/oauth20_authorize.srf", params=query_params)
         )
 
     async def request_tokens(self, authorization_code: str) -> None:

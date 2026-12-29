@@ -1,8 +1,8 @@
 from datetime import UTC, datetime, timedelta
 
-from httpx import Response
+from httpx2 import Response
 import pytest
-from respx import MockRouter
+from respx2 import MockRouter
 
 from pythonxbox.authentication.manager import AuthenticationManager
 from tests.common import get_response_json
@@ -25,15 +25,15 @@ async def test_generate_auth_url_with_state(auth_mgr: AuthenticationManager) -> 
 
 @pytest.mark.asyncio
 async def test_request_tokens(
-    respx_mock: MockRouter, auth_mgr: AuthenticationManager
+    respx2_mock: MockRouter, auth_mgr: AuthenticationManager
 ) -> None:
-    route1 = respx_mock.post("https://login.live.com").mock(
+    route1 = respx2_mock.post("https://login.live.com").mock(
         return_value=Response(200, json=get_response_json("auth_oauth2_token"))
     )
-    route2 = respx_mock.post("https://user.auth.xboxlive.com/user/authenticate").mock(
+    route2 = respx2_mock.post("https://user.auth.xboxlive.com/user/authenticate").mock(
         return_value=Response(200, json=get_response_json("auth_user_token"))
     )
-    route3 = respx_mock.post("https://xsts.auth.xboxlive.com/xsts/authorize").mock(
+    route3 = respx2_mock.post("https://xsts.auth.xboxlive.com/xsts/authorize").mock(
         return_value=Response(200, json=get_response_json("auth_xsts_token"))
     )
     await auth_mgr.request_tokens("CODE")
@@ -44,7 +44,7 @@ async def test_request_tokens(
 
 @pytest.mark.asyncio
 async def test_refresh_tokens(
-    respx_mock: MockRouter, auth_mgr: AuthenticationManager
+    respx2_mock: MockRouter, auth_mgr: AuthenticationManager
 ) -> None:
     # Expire Tokens
     expired = datetime.now(UTC) - timedelta(days=10)
@@ -52,13 +52,13 @@ async def test_refresh_tokens(
     auth_mgr.user_token.not_after = expired
     auth_mgr.xsts_token.not_after = expired
 
-    route1 = respx_mock.post("https://login.live.com").mock(
+    route1 = respx2_mock.post("https://login.live.com").mock(
         return_value=Response(200, json=get_response_json("auth_oauth2_token"))
     )
-    route2 = respx_mock.post("https://user.auth.xboxlive.com/user/authenticate").mock(
+    route2 = respx2_mock.post("https://user.auth.xboxlive.com/user/authenticate").mock(
         return_value=Response(200, json=get_response_json("auth_user_token"))
     )
-    route3 = respx_mock.post("https://xsts.auth.xboxlive.com/xsts/authorize").mock(
+    route3 = respx2_mock.post("https://xsts.auth.xboxlive.com/xsts/authorize").mock(
         return_value=Response(200, json=get_response_json("auth_xsts_token"))
     )
     await auth_mgr.refresh_tokens()
@@ -78,7 +78,7 @@ async def test_refresh_tokens_still_valid(auth_mgr: AuthenticationManager) -> No
 
 @pytest.mark.asyncio
 async def test_refresh_tokens_user_still_valid(
-    respx_mock: MockRouter, auth_mgr: AuthenticationManager
+    respx2_mock: MockRouter, auth_mgr: AuthenticationManager
 ) -> None:
     # Expire Tokens
     expired = datetime.now(UTC) - timedelta(days=10)
@@ -86,10 +86,10 @@ async def test_refresh_tokens_user_still_valid(
     auth_mgr.xsts_token.not_after = expired
 
     auth_mgr.user_token.not_after = datetime.now(UTC) + timedelta(days=1)
-    route1 = respx_mock.post("https://login.live.com").mock(
+    route1 = respx2_mock.post("https://login.live.com").mock(
         return_value=Response(200, json=get_response_json("auth_oauth2_token"))
     )
-    route2 = respx_mock.post("https://xsts.auth.xboxlive.com/xsts/authorize").mock(
+    route2 = respx2_mock.post("https://xsts.auth.xboxlive.com/xsts/authorize").mock(
         return_value=Response(200, json=get_response_json("auth_xsts_token"))
     )
     await auth_mgr.refresh_tokens()
