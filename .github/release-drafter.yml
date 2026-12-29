@@ -1,88 +1,95 @@
-name-template: "v$RESOLVED_VERSION"
-tag-template: "v$RESOLVED_VERSION"
+name-template: 'v$RESOLVED_VERSION'
+tag-template: 'v$RESOLVED_VERSION'
+
 
 categories:
-  - title: "💥 Breaking changes"
-    labels:
-      - ":boom: breaking change"
-  - title: "🚀 New Features"
-    labels:
-      - ":rocket: feature"
-  - title: "👻 Bug Fixes"
-    labels:
-      - ":ghost: bug"
-  - title: "⏳ Deprecations"
-    labels:
-      - ":file_cabinet: deprecation"
-  - title: "📃 Documentation"
-    labels:
-      - ":book: documentation"
-  - title: "🧰 Maintenance"
-    labels:
-      - ":building_construction: build"
-      - ":construction_worker_woman: ci"
-      - ":clapper: github_actions"
+  - title: '💥 Breaking changes'
+    exclusive: true
+    semver-increment: major
+    when:
+      label: ':boom: breaking change'
+  - title: '🚀 New Features'
+    exclusive: true
+    semver-increment: minor
+    when:
+      label: ':rocket: feature'
+  - title: '👻 Bug Fixes'
+    exclusive: true
+    when:
+      label: ':ghost: bug'
+  - title: '⏳ Deprecations'
+    exclusive: true
+    when:
+      label: ':file_cabinet: deprecation'
+  - title: '📃 Documentation'
+    exclusive: true
+    when:
+      label: ':book: documentation'
+  - title: '🧰 Maintenance'
+    exclusive: true
+    when:
+      labels:
+        - ':building_construction: build'
+        - ':construction_worker_woman: ci'
     collapse-after: 5
-  - title: "🔬 Other updates"
-    labels:
-      - ":nail_care: style"
-      - ":test_tube: testing"
-      - ":racing_car: performance"
-      - ":sparkles: code quality"
-      - ":sparkles: enhancement"
-  - title: "🧩 Dependency Updates"
-    labels:
-      - ":recycle: dependencies"
+  - title: '🔬 Other updates'
+    exclusive: true
+    when:
+      labels:
+        - ':nail_care: style'
+        - ':test_tube: testing'
+        - ':racing_car: performance'
+        - ':sparkles: code quality'
+        - ':sparkles: enhancement'
+  - title: '🧩 Dependency Updates'
+    exclusive: true
+    when:
+      label: ':recycle: dependencies'
     collapse-after: 5
-exclude-labels:
-  - ":arrow_up: bump"
-  - "skip-changelog"
+  - type: pre-exclude
+    when:
+      labels:
+        - ':arrow_up: bump'
+        - 'skip-changelog'
+  - type: version-resolver
+    semver-increment: patch
 
 autolabeler:
-  - label: ":rocket: feature"
+  - label: ':rocket: feature'
     title:
-      - "/adds/i"
-      - "/add method/i"
-  - label: ":ghost: bug"
+      - '/adds/i'
+      - '/add method/i'
+  - label: ':ghost: bug'
     title:
-      - "/fix/i"
-  - label: ":sparkles: code quality"
+      - '/fix/i'
+  - label: ':sparkles: code quality'
     title:
-      - "/Refactor/i"
-  - label: ":test_tube: testing"
+      - '/Refactor/i'
+  - label: ':test_tube: testing'
     files:
-      - "test_*"
-      - "conftest.py"
-  - label: ":book: documentation"
+      - 'test_*'
+      - 'conftest.py'
+  - label: ':book: documentation'
     title:
-      - "/docs:/i"
+      - '/docs:/i'
     files:
-      - "*.md"
-      - "mkdocs.yml"
-  - label: ":construction_worker_woman: ci"
+      - '*.md'
+      - 'mkdocs.yml'
+  - label: ':construction_worker_woman: ci'
     files:
-      - ".github/*"
-  - label: ":recycle: dependencies"
+      - '.github/*'
+  - label: ':recycle: dependencies'
     title:
-      - "/^bump(?! version)/i"
-  - label: ":file_cabinet: deprecation"
+      - '/bump/i'
+  - label: ':file_cabinet: deprecation'
     title:
-      - "/Deprecate/i"
+      - '/Deprecate/i'
 
-change-template: "- $TITLE @$AUTHOR (#$NUMBER)"
+change-template: '- $CHANGE_TITLE $CHANGE_AUTHORS ($CHANGE_REFERENCE)'
 change-title-escapes: '\<*_&' # You can add # and @ to disable mentions, and add ` to disable code blocks.
 exclude-contributors:
-  - "dependabot"
-  - "renovate"
-
-version-resolver:
-  major:
-    labels:
-      - ":boom: breaking change"
-  minor:
-    labels:
-      - ":rocket: feature"
-  default: patch
+  - 'dependabot'
+  - 'renovate'
 
 template: |
   ## What's Changed
@@ -90,7 +97,3 @@ template: |
   $CHANGES
 
   Contributors: $CONTRIBUTORS
-
-replacers:
-  - search: '/(?:and )?@dependabot(?:\[bot\])?,?/g'
-    replace: ""
